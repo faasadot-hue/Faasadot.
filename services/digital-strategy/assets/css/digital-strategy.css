@@ -1,0 +1,14 @@
+.goal-nav { display: flex; flex-direction: column; gap: 8px; }
+.goal-nav .nav-link { width: 100%; text-align: left; font-weight: 700; color: var(--text-dark); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem; transition: background-color .2s, color .2s; }
+.goal-nav .nav-link:hover { border-color: var(--brand); }
+.goal-nav .nav-link.active { background: var(--text-dark); border-color: var(--text-dark); color: var(--cream-2); }
+.goal-pane { background: #fff; border: 1px solid var(--border); border-radius: var(--leaf-sm) var(--r) var(--r) var(--r); padding: clamp(28px, 4vw, 56px); min-height: 100%; }
+.goal-pane h3 { font-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem); font-weight: 800; letter-spacing: -.025em; margin-bottom: 1rem; }
+.road { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+.road strong { display: block; font-size: 1.625rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; color: var(--brand-2); }
+.road h3 { margin: .25rem 0 1rem; }
+@media (min-width: 992px) {
+  .road { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .road li.stage { padding-right: 40px; }
+  .road li.stage + li.stage { border-left: 1px solid var(--line); padding-left: 40px; }
+}

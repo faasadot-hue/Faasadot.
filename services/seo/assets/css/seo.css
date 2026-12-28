@@ -1,0 +1,19 @@
+.checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 32px; }
+.checks li { display: flex; align-items: center; gap: .75rem; padding: .9rem 0; border-top: 1px solid var(--line); font-weight: 600; color: var(--text-dark); }
+.checks i { color: var(--brand); font-size: 1.125rem; line-height: 1; }
+.plans { display: grid; gap: 20px; }
+.plan { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--r); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease), background-color .35s var(--ease); }
+@media (hover: hover) {
+  .plan:hover { transform: translateY(-4px); border-color: rgba(219, 90, 31, .45); box-shadow: var(--shadow); }
+}
+.plan h3 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
+.plan .ticks { margin-bottom: 1.75rem; }
+.plan .btn { margin-top: auto; }
+@media (min-width: 992px) {
+  .plans { grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--leaf-sm) var(--r) var(--r) var(--r); overflow: hidden; }
+  .plan { border: 0; border-radius: 0; }
+  .plan + .plan { border-left: 1px solid var(--line); }
+}
+@media (min-width: 992px) and (hover: hover) {
+  .plans .plan:hover { transform: none; box-shadow: none; background-color: var(--cream-2); }
+}

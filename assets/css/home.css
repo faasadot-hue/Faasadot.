@@ -1,0 +1,30 @@
+.svc { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: #fff; border: 1px solid var(--border); border-radius: var(--r); transition: transform .35s var(--ease), border-radius .45s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
+.svc-body { flex: 1; display: flex; flex-direction: column; padding: clamp(24px, 2.5vw, 36px); }
+.svc-body > i { font-size: 1.75rem; line-height: 1; color: var(--brand); margin-bottom: 1.25rem; transition: transform .28s var(--ease); }
+.svc h3 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
+.svc .ticks { margin: 0 0 1.5rem; color: var(--text-dark); }
+.svc .more { margin-top: auto; }
+.svc--photo { flex-direction: column-reverse; }
+.svc-photo { position: relative; height: 210px; overflow: hidden; background: var(--border); }
+.svc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+@media (hover: hover) {
+  .svc:hover { transform: translateY(-4px); border-color: rgba(219, 90, 31, .45); border-top-left-radius: var(--leaf-sm); box-shadow: var(--shadow); }
+  .svc:hover .svc-body > i { transform: translateY(-2px) scale(1.06); }
+  .svc:hover .svc-photo img { transform: scale(1.04); }
+}
+.work-grid { display: grid; gap: 40px 32px; }
+.mosaic { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+.mosaic figcaption { margin-top: .75rem; font-weight: 700; color: var(--text-dark); line-height: 1.35; }
+@media (min-width: 768px) {
+  .svc--photo { flex-direction: row; }
+  .svc--photo .svc-photo { flex: 0 0 42%; height: auto; border-top-left-radius: var(--leaf-sm); }
+}
+@media (min-width: 992px) {
+  .work-grid { grid-template-columns: 7fr 5fr; }
+  .work-grid > .work:first-child { grid-row: 1 / 3; }
+  .work-grid > .work:first-child .photo { flex: 1; aspect-ratio: auto; min-height: 440px; }
+  .work-grid > .work:not(:first-child) .photo { aspect-ratio: 16 / 9; }
+  .mosaic { grid-template-columns: repeat(4, 1fr); gap: 32px 24px; padding-bottom: 56px; }
+  .mosaic .photo { aspect-ratio: 4 / 5; }
+  .mosaic figure:nth-child(even) { transform: translateY(56px); }
+}

@@ -1,0 +1,72 @@
+# Faasadot Digital - Apache Configuration
+DirectoryIndex index.html
+Options -Indexes
+
+# Custom 404 Page
+ErrorDocument 404 /404.html
+
+# UTF-8 Encoding & MIME Types
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/svg+xml .svg .svgz
+  AddType application/xml .xml
+  AddType text/css .css
+  AddType application/javascript .js
+</IfModule>
+
+# URL Rewrites & Clean Directory URLs
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS and non-www in production (uncomment when live on faasadotdigital.com)
+  # RewriteCond %{HTTPS} off [OR]
+  # RewriteCond %{HTTP_HOST} ^www\.faasadotdigital\.com$ [NC]
+  # RewriteRule ^ https://faasadotdigital.com%{REQUEST_URI} [R=301,L]
+
+  # Redirect /index.html and /folder/index.html to clean canonical directory URLs
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html(?:\?[^\s]*)?\s [NC]
+  RewriteRule ^(.*/)?index\.html$ /%1 [R=301,L]
+
+  # Ensure trailing slash on existing directories
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+</IfModule>
+
+# Protect hidden files (except .well-known)
+<FilesMatch "^\.(?!well-known)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Gzip / Deflate Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+  AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Browser Caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

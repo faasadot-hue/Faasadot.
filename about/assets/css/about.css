@@ -1,0 +1,14 @@
+.duo { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(12px, 2vw, 24px); align-items: end; }
+.pair { display: grid; gap: 40px; }
+.pair h3 { font-size: 1rem; color: var(--brand-deep); margin-bottom: .75rem; }
+.pair p { font-size: clamp(1.1875rem, 1.05rem + .7vw, 1.5rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.45; color: var(--text-dark); margin: 0; }
+.index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.index a { display: grid; gap: .25rem 2rem; align-items: baseline; padding: 1.375rem 0; border-bottom: 1px solid var(--line); color: var(--text); }
+.index strong { font-size: clamp(1.25rem, 1.05rem + .9vw, 1.75rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; color: var(--text-dark); transition: color .2s; }
+.index a:hover strong { color: var(--brand-deep); }
+.index i { display: none; color: var(--brand); }
+@media (min-width: 768px) {
+  .pair { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .index a { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 20px; }
+  .index i { display: block; }
+}
